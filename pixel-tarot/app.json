@@ -1,0 +1,31 @@
+{
+  "expo": {
+    "name": "Pixel Tarot",
+    "slug": "pixel-tarot",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "scheme": "pixel-tarot",
+    "plugins": ["expo-router"],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.pixeltarot.app"
+    },
+    "android": {
+      "package": "com.pixeltarot.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#F7F1E5",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro",
+      "output": "static"
+    }
+  }
+}

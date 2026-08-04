@@ -9,6 +9,7 @@ Thumbs.db
 # Node / Expo (also covered under pixel-tarot/.gitignore)
 **/node_modules/
 **/.expo/
+**/.claude/
 **/dist/
 **/dist-*/
 **/web-build/
