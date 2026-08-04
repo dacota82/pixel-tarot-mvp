@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+
+<html lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pixel Tarot - 카드 뽑기</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary-container": "#2d2a4a",
+                      "surface-tint": "#5e5a7d",
+                      "on-primary-container": "#9691b7",
+                      "surface-container-lowest": "#ffffff",
+                      "on-error": "#ffffff",
+                      "surface-container-highest": "#e4e2de",
+                      "on-tertiary-fixed": "#1f1539",
+                      "error": "#ba1a1a",
+                      "secondary-container": "#fed488",
+                      "on-primary": "#ffffff",
+                      "outline-variant": "#c9c5ce",
+                      "on-primary-fixed-variant": "#464364",
+                      "surface": "#fbf9f5",
+                      "on-surface": "#1b1c1a",
+                      "tertiary-fixed-dim": "#cdc0ee",
+                      "on-tertiary-fixed-variant": "#4b4167",
+                      "on-secondary-container": "#785a1a",
+                      "surface-bright": "#fbf9f5",
+                      "secondary-fixed-dim": "#e9c176",
+                      "on-secondary": "#ffffff",
+                      "on-tertiary-container": "#9b8fbb",
+                      "surface-container-high": "#eae8e4",
+                      "primary": "#181534",
+                      "outline": "#78767e",
+                      "primary-fixed": "#e4dfff",
+                      "surface-dim": "#dbdad6",
+                      "on-tertiary": "#ffffff",
+                      "inverse-surface": "#30312e",
+                      "surface-variant": "#e4e2de",
+                      "tertiary": "#1d1337",
+                      "on-background": "#1b1c1a",
+                      "background": "#fbf9f5",
+                      "on-error-container": "#93000a",
+                      "on-surface-variant": "#47464d",
+                      "secondary-fixed": "#ffdea5",
+                      "inverse-on-surface": "#f2f0ed",
+                      "on-secondary-fixed": "#261900",
+                      "on-secondary-fixed-variant": "#5d4201",
+                      "error-container": "#ffdad6",
+                      "secondary": "#775a19",
+                      "surface-container-low": "#f5f3ef",
+                      "on-primary-fixed": "#1a1736",
+                      "tertiary-container": "#32284d",
+                      "primary-fixed-dim": "#c7c2ea",
+                      "tertiary-fixed": "#e9ddff",
+                      "inverse-primary": "#c7c2ea",
+                      "surface-container": "#efeeea"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "container-padding": "20px",
+                      "unit": "4px",
+                      "lg": "24px",
+                      "sm": "8px",
+                      "xl": "32px",
+                      "md": "16px",
+                      "xs": "4px",
+                      "xxl": "48px",
+                      "gutter": "12px"
+              },
+              "fontFamily": {
+                      "headline-md": ["Be Vietnam Pro"],
+                      "display-lg": ["Be Vietnam Pro"],
+                      "body-lg": ["Be Vietnam Pro"],
+                      "headline-sm": ["Be Vietnam Pro"],
+                      "label-md": ["Be Vietnam Pro"],
+                      "body-md": ["Be Vietnam Pro"],
+                      "display-lg-mobile": ["Be Vietnam Pro"],
+                      "label-sm": ["Be Vietnam Pro"]
+              },
+              "fontSize": {
+                      "headline-md": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "display-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "headline-sm": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                      "label-md": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                      "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "display-lg-mobile": ["28px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                      "label-sm": ["12px", {"lineHeight": "1.4", "letterSpacing": "0.05em", "fontWeight": "500"}]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        .pixel-border {
+            box-shadow: 
+                -1px 0 0 0 theme('colors.outline'),
+                1px 0 0 0 theme('colors.outline'),
+                0 -1px 0 0 theme('colors.outline'),
+                0 1px 0 0 theme('colors.outline');
+        }
+
+        .tarot-card {
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .tarot-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .tarot-card.selected {
+            transform: translateY(-12px);
+            box-shadow: 
+                -2px 0 0 0 theme('colors.secondary-fixed-dim'),
+                2px 0 0 0 theme('colors.secondary-fixed-dim'),
+                0 -2px 0 0 theme('colors.secondary-fixed-dim'),
+                0 2px 0 0 theme('colors.secondary-fixed-dim'),
+                0 12px 24px -4px rgba(119, 90, 25, 0.15);
+            z-index: 10;
+        }
+        
+        .tarot-card.selected::after {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            background: radial-gradient(circle, theme('colors.secondary-fixed-dim') 0%, transparent 70%);
+            opacity: 0.15;
+            z-index: -1;
+            border-radius: 8px;
+        }
+
+        .pixel-pattern {
+            background-image: 
+                linear-gradient(45deg, theme('colors.primary-fixed') 25%, transparent 25%, transparent 75%, theme('colors.primary-fixed') 75%, theme('colors.primary-fixed')),
+                linear-gradient(45deg, theme('colors.primary-fixed') 25%, transparent 25%, transparent 75%, theme('colors.primary-fixed') 75%, theme('colors.primary-fixed'));
+            background-size: 8px 8px;
+            background-position: 0 0, 4px 4px;
+            background-color: theme('colors.surface-container-high');
+        }
+        
+        /* Disable interaction when 3 cards selected unless it's already selected */
+        .max-selected .tarot-card:not(.selected) {
+            opacity: 0.6;
+            transform: none;
+            cursor: not-allowed;
+        }
+
+        .cta-button {
+            transition: all 0.3s ease;
+        }
+        
+        .cta-button:disabled {
+            background-color: theme('colors.surface-container-highest');
+            color: theme('colors.outline');
+            cursor: not-allowed;
+            border-color: theme('colors.outline-variant');
+        }
+        
+        .glass-panel {
+            background: rgba(251, 249, 245, 0.85);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-body-md overflow-x-hidden bg-primary">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky border-b border-outline-variant flex items-center justify-between px-container-padding h-14 z-50 bg-primary">
+<button class="text-on-surface-variant hover:opacity-80 transition-opacity active:scale-95 flex items-center justify-center p-2 -ml-2 rounded-full text-on-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">arrow_back</span>
+</button>
+<h1 class="font-headline-sm text-headline-sm font-bold tracking-tight text-on-primary">카드 뽑기</h1>
+<div class="w-10"></div> <!-- Spacer for centering -->
+</header>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col px-container-padding pt-lg pb-xxl relative">
+<!-- Instructional Banner -->
+<div class="text-center mb-xl">
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-sm mx-auto text-on-primary">
+                마음을 비우고, 오늘의 질문에 집중하세요.<br/>
+                직관이 이끄는 3장의 카드를 선택해주세요.
+            </p>
+</div>
+<!-- Selection Tray / Counter -->
+<div class="rounded-lg p-md mb-xl border border-outline-variant/30 flex flex-col items-center justify-center pixel-border bg-primary-container">
+<div class="font-label-md text-label-md text-secondary tracking-widest uppercase mb-sm">Selection</div>
+<div class="font-display-lg-mobile text-display-lg-mobile text-primary flex items-baseline gap-2">
+<span class="font-bold text-on-primary" id="selected-count">0</span>
+<span class="text-outline font-normal text-headline-md text-on-primary-container">/ 3</span>
+</div>
+<!-- Mini selection indicators -->
+<div class="flex gap-3 mt-4 h-16 w-full max-w-[200px] justify-center">
+<div class="w-10 h-14 border border-dashed border-outline-variant rounded-sm flex items-center justify-center indicator" id="ind-1"></div>
+<div class="w-10 h-14 border border-dashed border-outline-variant rounded-sm flex items-center justify-center indicator" id="ind-2"></div>
+<div class="w-10 h-14 border border-dashed border-outline-variant rounded-sm flex items-center justify-center indicator" id="ind-3"></div>
+</div>
+</div>
+<!-- Card Spread (Bento-ish Grid) -->
+<div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-x-gutter gap-y-lg flex-1 content-start mb-xxl" id="card-grid">
+<!-- Cards generated by JS -->
+</div>
+</main>
+<!-- Bottom Action Area (Sticky) -->
+<div class="fixed bottom-0 left-0 right-0 p-container-padding glass-panel border-t border-outline-variant/20 z-40 pb-safe" style="background: rgba(24, 21, 52, 0.85); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);">
+<button class="cta-button w-full h-[56px] rounded-lg bg-primary text-on-primary font-headline-sm text-headline-sm flex items-center justify-center gap-2 pixel-border" disabled="" id="complete-btn">
+            선택 완료
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 0;">arrow_forward</span>
+</button>
+</div>
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const grid = document.getElementById('card-grid');
+            const countDisplay = document.getElementById('selected-count');
+            const completeBtn = document.getElementById('complete-btn');
+            const indicators = [
+                document.getElementById('ind-1'),
+                document.getElementById('ind-2'),
+                document.getElementById('ind-3')
+            ];
+            
+            let selectedCards = [];
+            const TOTAL_CARDS = 15;
+            const MAX_SELECT = 3;
+
+            // Generate Cards
+            for (let i = 0; i < TOTAL_CARDS; i++) {
+                const card = document.createElement('div');
+                card.className = 'tarot-card aspect-[2/3] rounded bg-surface w-full pixel-border relative overflow-hidden';
+                card.dataset.index = i;
+                
+                // Card Back Design
+                card.innerHTML = `
+                    <div class="absolute inset-1 pixel-pattern opacity-80 border border-outline-variant/30 rounded-sm"></div>
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="w-8 h-8 bg-surface border border-outline rounded-full flex items-center justify-center shadow-sm">
+                             <span class="material-symbols-outlined text-outline/50 text-[16px]" style="font-variation-settings: 'FILL' 0;">auto_awesome</span>
+                        </div>
+                    </div>
+                `;
+                
+                card.addEventListener('click', () => toggleCard(card));
+                grid.appendChild(card);
+            }
+
+            function toggleCard(card) {
+                const isSelected = card.classList.contains('selected');
+                const index = card.dataset.index;
+
+                if (isSelected) {
+                    // Deselect
+                    card.classList.remove('selected');
+                    selectedCards = selectedCards.filter(id => id !== index);
+                } else {
+                    // Select (if limit not reached)
+                    if (selectedCards.length < MAX_SELECT) {
+                        card.classList.add('selected');
+                        selectedCards.push(index);
+                    }
+                }
+
+                updateUI();
+            }
+
+            function updateUI() {
+                const count = selectedCards.length;
+                countDisplay.textContent = count;
+                
+                // Handle Max Selection State for the grid
+                if (count >= MAX_SELECT) {
+                    grid.classList.add('max-selected');
+                    completeBtn.disabled = false;
+                    completeBtn.classList.remove('bg-surface-container-highest', 'text-outline');
+                    completeBtn.classList.add('bg-primary', 'text-on-primary');
+                } else {
+                    grid.classList.remove('max-selected');
+                    completeBtn.disabled = true;
+                }
+
+                // Update Indicators
+                indicators.forEach((ind, i) => {
+                    if (i < count) {
+                        ind.classList.remove('border-dashed', 'border-outline-variant');
+                        ind.classList.add('border-solid', 'border-secondary-fixed-dim', 'bg-surface-container-high');
+                        ind.innerHTML = `<span class="material-symbols-outlined text-secondary text-[16px]">check</span>`;
+                    } else {
+                        ind.classList.add('border-dashed', 'border-outline-variant');
+                        ind.classList.remove('border-solid', 'border-secondary-fixed-dim', 'bg-surface-container-high');
+                        ind.innerHTML = '';
+                    }
+                });
+            }
+        });
+    </script>
+</body></html>

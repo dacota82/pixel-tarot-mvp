@@ -1,0 +1,17 @@
+# Root ignores for Pixel Tarot workspace
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*
+!.env.example
+
+# Node / Expo (also covered under pixel-tarot/.gitignore)
+**/node_modules/
+**/.expo/
+**/dist/
+**/dist-*/
+**/web-build/
+**/.vercel/
+**/expo-env.d.ts
+**/*.tsbuildinfo
