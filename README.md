@@ -3,6 +3,12 @@
 Expo + React Native (TypeScript) 모바일 MVP.  
 Design Baseline: Stitch v1.0 (docs 내 Reference).
 
+## 링크
+
+- GitHub: https://github.com/dacota82/pixel-tarot-mvp
+- Vercel (Web): https://pixel-tarot-mvp.vercel.app
+- 브랜치: `feature/pixel-tarot-mvp`
+
 ## 프로젝트 경로
 
 앱 소스: `pixel-tarot/`
@@ -17,35 +23,29 @@ npm start
 
 스마트폰에서 Expo Go로 QR 스캔.
 
-## GitHub
+## Expo 배포 (EAS)
 
-- 기본 브랜치 작업: `feature/pixel-tarot-mvp`
-- Source / Documentation 커밋 분리
-
-## Expo 배포
+Expo 계정 로그인 후:
 
 ```bash
 cd pixel-tarot
 npx eas-cli login
+npx eas build:configure
 npx eas build --platform android --profile preview
 ```
 
-`eas.json`의 `preview` 프로필은 내부 배포용 APK를 생성합니다.
+`eas.json`의 `preview` 프로필은 내부 배포용 APK를 생성합니다.  
+현재 환경에는 EAS 로그인이 없어 **빌드 실행은 보류** 상태입니다.
 
 ## Vercel (Web)
 
-`pixel-tarot`를 Root Directory로 설정합니다.
+Root Directory: `pixel-tarot`  
+이미 production 배포됨: https://pixel-tarot-mvp.vercel.app
 
 ```bash
 cd pixel-tarot
 npm run web:export
-# 또는 Vercel이 buildCommand로 export 수행
-```
-
-로컬 미리보기:
-
-```bash
-npx serve dist
+npx vercel --prod
 ```
 
 ## 주의
