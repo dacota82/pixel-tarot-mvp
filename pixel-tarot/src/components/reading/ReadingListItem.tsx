@@ -1,10 +1,10 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View, Image } from 'react-native';
 import type { Reading } from '../../types';
 import { QUESTION_CATEGORY_LABELS } from '../../types';
 import { getTarotCardById } from '../../data/tarotCards';
+import { getCardImageSource } from '../../data/cardImages';
 import { colors, radii, spacing, typography } from '../../constants/theme';
 import { formatReadingTime } from '../../utils/dateFormat';
-import { CardBackPlaceholder } from '../tarot';
 
 interface ReadingListItemProps {
   reading: Reading;
@@ -12,10 +12,6 @@ interface ReadingListItemProps {
 }
 
 export function ReadingListItem({ reading, onPress }: ReadingListItemProps) {
-  const cards = reading.selectedCards
-    .map((selected) => getTarotCardById(selected.cardId))
-    .filter(Boolean);
-
   return (
     <Pressable
       accessibilityRole="button"
@@ -44,18 +40,26 @@ export function ReadingListItem({ reading, onPress }: ReadingListItemProps) {
       <View style={styles.thumbs}>
         {reading.selectedCards.slice(0, 3).map((selected) => {
           const card = getTarotCardById(selected.cardId);
+          const source = card
+            ? getCardImageSource(card.image) ?? getCardImageSource(card.id)
+            : undefined;
           return (
             <View key={`${reading.id}-${selected.position}`} style={styles.thumb}>
-              <CardBackPlaceholder size="sm" label="P" />
+              {source ? (
+                <Image
+                  source={source}
+                  style={styles.thumbImage}
+                  resizeMode="cover"
+                />
+              ) : (
+                <View style={styles.thumbEmpty} />
+              )}
               <Text style={styles.thumbName} numberOfLines={1}>
                 {card?.nameKo ?? '—'}
               </Text>
             </View>
           );
         })}
-        {cards.length === 0 ? (
-          <Text style={styles.summary}>카드 정보 없음</Text>
-        ) : null}
       </View>
     </Pressable>
   );
@@ -110,6 +114,21 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 2,
     width: 48,
+  },
+  thumbImage: {
+    width: 44,
+    aspectRatio: 2 / 3,
+    borderRadius: radii.sm,
+    borderWidth: 1,
+    borderColor: colors.border,
+  },
+  thumbEmpty: {
+    width: 44,
+    aspectRatio: 2 / 3,
+    borderRadius: radii.sm,
+    borderWidth: 1,
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
   },
   thumbName: {
     ...typography.caption,

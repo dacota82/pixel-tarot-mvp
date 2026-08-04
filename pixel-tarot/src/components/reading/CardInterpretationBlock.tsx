@@ -3,7 +3,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import type { CardInterpretation } from '../../utils/interpretation';
 import { CARD_POSITION_LABELS } from '../../types';
 import { colors, radii, spacing, typography } from '../../constants/theme';
-import { TarotCardFacePlaceholder } from '../tarot';
+import { TarotCardFace } from '../tarot';
 
 interface CardInterpretationBlockProps {
   item: CardInterpretation;
@@ -18,7 +18,7 @@ export function CardInterpretationBlock({
 
   return (
     <View style={[styles.wrap, highlight && styles.highlight]}>
-      <TarotCardFacePlaceholder card={item.card} style={styles.card} />
+      <TarotCardFace card={item.card} style={styles.card} />
       <Text style={styles.position}>{CARD_POSITION_LABELS[item.position]}</Text>
       <Text style={styles.nameKo}>{item.card.nameKo}</Text>
       <Text style={styles.nameEn}>{item.card.nameEn}</Text>

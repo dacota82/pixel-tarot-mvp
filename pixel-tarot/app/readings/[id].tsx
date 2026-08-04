@@ -8,7 +8,7 @@ import {
   View,
 } from 'react-native';
 import { AppButton, InlineMessage, Screen, Spacer } from '../../src/components/common';
-import { TarotCardFacePlaceholder } from '../../src/components/tarot';
+import { TarotCardFace } from '../../src/components/tarot';
 import { COPY } from '../../src/constants/copy';
 import { colors, radii, spacing, typography } from '../../src/constants/theme';
 import { getTarotCardById } from '../../src/data/tarotCards';
@@ -177,7 +177,7 @@ export default function ReadingDetailScreen() {
                 {CARD_POSITION_LABELS[selected.position]}
               </Text>
               {card ? (
-                <TarotCardFacePlaceholder card={card} style={styles.card} />
+                <TarotCardFace card={card} style={styles.card} showLabels={false} />
               ) : (
                 <View style={styles.missingCard}>
                   <Text style={styles.error}>카드 없음</Text>

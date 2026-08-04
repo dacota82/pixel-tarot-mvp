@@ -10,7 +10,7 @@ import {
 } from 'react-native';
 import type { TarotCard } from '../../types';
 import { colors, radii, spacing, typography } from '../../constants/theme';
-import { TarotCardFacePlaceholder } from './TarotCardFacePlaceholder';
+import { TarotCardFace } from './TarotCardFacePlaceholder';
 
 interface FlippableTarotCardProps {
   card: TarotCard;
@@ -77,7 +77,7 @@ export function FlippableTarotCard({
       >
         <Animated.View style={[styles.cardFrame, { transform: [{ scaleX }] }]}>
           {showFront ? (
-            <TarotCardFacePlaceholder card={card} />
+            <TarotCardFace card={card} showLabels={false} />
           ) : (
             <View style={styles.backFill}>
               <Text style={styles.star}>✦</Text>

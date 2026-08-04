@@ -1,29 +1,26 @@
 # Pixel Tarot Card Assets
 
-## Policy (전투명령서 §18)
+## Status
 
-Tarot 이미지는 다음 중 하나만 사용한다.
+MVP용 Major Arcana 8장 앞면 이미지를 본 프로젝트용으로 생성·포함함 (2026-08-04).
 
-- 직접 생성한 Pixel Art
-- 사용권이 명확한 Asset
-- 강의에서 사용이 허용된 Asset
+| File | Card |
+|------|------|
+| `the-fool.jpg` | The Fool |
+| `the-magician.jpg` | The Magician |
+| `the-high-priestess.jpg` | The High Priestess |
+| `the-empress.jpg` | The Empress |
+| `the-chariot.jpg` | The Chariot |
+| `strength.jpg` | Strength |
+| `the-hermit.jpg` | The Hermit |
+| `the-star.jpg` | The Star |
 
-출처·사용권이 불명확한 이미지를 임의로 포함하지 않는다.
-Stitch 결과 이미지는 **화면 Reference**이며, 배포 Asset으로 사용 가능한지 별도 확인이 필요하다.
+## Policy
 
-## Current status (Phase 1)
+- 본 폴더 이미지는 본 프로젝트 MVP를 위해 생성한 Pixel Art입니다.
+- Stitch Reference HTML/CDN 이미지는 사용하지 않습니다.
+- 상업용 Rider-Waite 등 기존 덱 복제는 포함하지 않습니다.
 
-- `TarotCard.image`는 로컬 asset key 문자열로만 정의됨
-- 실제 PNG/픽셀 아트 파일은 **미포함** (저작권 확인 대기)
-- Phase 3 Card Draw UI에서는 key 기반 placeholder 렌더링을 사용할 예정
+## Wiring
 
-## Expected keys
-
-- the-fool
-- the-magician
-- the-high-priestess
-- the-empress
-- the-chariot
-- strength
-- the-hermit
-- the-star
+`src/data/cardImages.ts` → `TarotCardFace` 컴포넌트에서 `require`로 로드합니다.

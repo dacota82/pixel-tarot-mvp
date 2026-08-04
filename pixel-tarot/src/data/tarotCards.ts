@@ -2,7 +2,7 @@ import type { TarotCard } from '../types';
 
 /**
  * MVP Major Arcana — 8 cards, upright only.
- * image: local asset key (placeholder until licensed pixel art is confirmed)
+ * image: local asset key mapped in cardImages.ts
  */
 export const TAROT_CARDS: TarotCard[] = [
   {
